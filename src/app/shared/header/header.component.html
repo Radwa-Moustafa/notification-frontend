@@ -1,0 +1,55 @@
+<!-- src/app/shared/header/header.component.html -->
+
+<header class="bg-white shadow-md border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo/Title -->
+      <div class="flex items-center">
+        <h1 class="text-xl font-bold text-gray-800">نظام الإشعارات</h1>
+      </div>
+
+      <!-- Right Side: Notifications & Profile -->
+      <div class="flex items-center gap-4">
+        <!-- Notification Dropdown -->
+        <app-notification-dropdown></app-notification-dropdown>
+
+        <!-- Profile Dropdown -->
+        <div class="relative">
+          <button
+            (click)="toggleProfileMenu()"
+            class="flex items-center gap-2 p-2 hover:bg-gray-100 rounded-lg transition duration-200"
+          >
+            <!-- Avatar -->
+            <div class="w-9 h-9 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+              {{ getUserInitials() }}
+            </div>
+            <span class="text-sm font-medium text-gray-700 hidden md:block">
+              {{ currentUser?.username }}
+            </span>
+            <!-- Dropdown Arrow -->
+            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- Profile Dropdown Menu -->
+          <div
+            *ngIf="isProfileMenuOpen"
+            class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50"
+          >
+            <div class="px-4 py-2 border-b border-gray-200">
+              <p class="text-sm font-semibold text-gray-800">{{ currentUser?.username }}</p>
+              <p class="text-xs text-gray-500">{{ currentUser?.email }}</p>
+            </div>
+            <button
+              (click)="logout()"
+              class="w-full text-right px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition duration-150"
+            >
+              تسجيل الخروج
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

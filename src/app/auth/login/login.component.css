@@ -1,0 +1,22 @@
+/* يمكنك تركه فاضي لأن كل الـ styling في Tailwind */
+/* أو إضافة custom animations */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bg-white {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Custom input focus effect */
+input:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
