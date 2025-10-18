@@ -5,9 +5,8 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <!-- Welcome Section -->
     <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-      <h2 class="text-2xl font-bold text-gray-800 mb-2">مرحباً بك في لوحة التحكم</h2>
-      <p class="text-gray-600">يمكنك الآن استقبال الإشعارات في الوقت الفعلي</p>
-
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Welcome to dashboard</h2>
+      <p class="text-gray-600">You can now receive notifications in real time</p>
       <!-- Connection Status -->
       <div class="mt-4 flex items-center gap-2">
         <div class="flex items-center gap-2 px-3 py-1 bg-gray-100 rounded-full">
@@ -23,7 +22,7 @@
       <div class="bg-white rounded-lg shadow-md p-6">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-sm font-medium text-gray-600">إجمالي الإشعارات</p>
+            <p class="text-sm font-medium text-gray-600">Total Notifications</p>
             <p class="text-3xl font-bold text-gray-800 mt-2">{{ recentNotifications.length }}</p>
           </div>
           <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
@@ -38,8 +37,8 @@
       <div class="bg-white rounded-lg shadow-md p-6">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-sm font-medium text-gray-600">حالة الاتصال</p>
-            <p class="text-3xl font-bold text-gray-800 mt-2">{{ connectionStatus === 'متصل' ? 'نشط' : 'معطل' }}</p>
+            <p class="text-sm font-medium text-gray-600">Connection Status</p>
+            <p class="text-3xl font-bold text-gray-800 mt-2">{{ connectionStatus === 'Connected' ? 'Active' : 'Inactive' }}</p>
           </div>
           <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
             <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -53,8 +52,8 @@
       <div class="bg-white rounded-lg shadow-md p-6">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-sm font-medium text-gray-600">التحديثات الفورية</p>
-            <p class="text-3xl font-bold text-gray-800 mt-2">مُفعّل</p>
+            <p class="text-sm font-medium text-gray-600">Real-time Updates</p>
+            <p class="text-3xl font-bold text-gray-800 mt-2">Enabled</p>
           </div>
           <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
             <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -67,14 +66,14 @@
 
     <!-- Recent Notifications Section -->
     <div class="bg-white rounded-lg shadow-md p-6">
-      <h3 class="text-lg font-semibold text-gray-800 mb-4">آخر الإشعارات</h3>
+      <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Notifications</h3>
 
       <div *ngIf="recentNotifications.length === 0" class="text-center py-12">
         <svg class="w-20 h-20 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
         </svg>
-        <p class="text-gray-500 text-lg">لا توجد إشعارات بعد</p>
-        <p class="text-gray-400 text-sm mt-2">قم بإرسال إشعار من Postman لاختبار النظام</p>
+        <p class="text-gray-500 text-lg">No notifications yet</p>
+        <p class="text-gray-400 text-sm mt-2">Send a notification from Postman to test the system</p>
       </div>
 
       <div *ngIf="recentNotifications.length > 0" class="space-y-3">
@@ -98,12 +97,12 @@
 
     <!-- Testing Instructions -->
     <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-6">
-      <h3 class="text-lg font-semibold text-blue-800 mb-3">📬 كيفية اختبار النظام</h3>
+      <h3 class="text-lg font-semibold text-blue-800 mb-3">📬 How to Test the System</h3>
       <div class="space-y-2 text-sm text-blue-700">
-        <p><strong>1.</strong> تأكد أن الـ Backend شغال والـ RabbitMQ متصل</p>
-        <p><strong>2.</strong> افتح Postman وابعت POST request على endpoint الإشعارات</p>
-        <p><strong>3.</strong> هتشوف الإشعار يظهر فوراً في الأيقونة وهنا في الداشبورد</p>
-        <p><strong>4.</strong> دوس على أيقونة الجرس في الأعلى لعرض جميع الإشعارات</p>
+        <p><strong>1.</strong> Make sure the Backend is running and RabbitMQ is connected</p>
+        <p><strong>2.</strong> Open Postman and send a POST request to the notifications endpoint</p>
+        <p><strong>3.</strong> You will see the notification appear immediately in the icon and here in the dashboard</p>
+        <p><strong>4.</strong> Click on the bell icon at the top to view all notifications</p>
       </div>
     </div>
   </main>

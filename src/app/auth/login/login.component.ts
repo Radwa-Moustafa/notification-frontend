@@ -26,7 +26,7 @@ export class LoginComponent {
 
   onSubmit(): void {
     if (!this.username || !this.password) {
-      this.errorMessage = 'من فضلك أدخل اسم المستخدم وكلمة المرور';
+      this.errorMessage = 'Please enter your username and password.';
       return;
     }
 

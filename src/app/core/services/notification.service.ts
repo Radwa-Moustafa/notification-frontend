@@ -67,7 +67,7 @@ export class NotificationService {
   private showBrowserNotification(notification: NotificationModel): void {
     if ('Notification' in window && Notification.permission === 'granted') {
       new Notification(notification.title, {
-        body: notification.message,
+        body: notification.content,
         icon: '/assets/notification-icon.png' // حطي icon لو عايزة
       });
     }

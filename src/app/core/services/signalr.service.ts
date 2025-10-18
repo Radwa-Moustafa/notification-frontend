@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import * as signalR from '@microsoft/signalr';
 import { BehaviorSubject } from 'rxjs';
 import { NotificationModel } from '../models/notification.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -13,12 +14,12 @@ export class SignalRService {
   private notificationSubject = new BehaviorSubject<NotificationModel | null>(null);
   public notification$ = this.notificationSubject.asObservable();
 
-  // غيري الـ URL ده للـ SignalR hub بتاعك
-  private hubUrl = 'http://localhost:5000/notificationHub';
-
+  // private hubUrl = 'http://localhost:7000/hub/inapp-notifications';
+  private hubUrl = environment.signalRHubUrl;
   constructor() {}
 
   public startConnection(userId: string): void {
+    debugger;
     this.hubConnection = new signalR.HubConnectionBuilder()
       .withUrl(this.hubUrl, {
         skipNegotiation: true,
@@ -45,18 +46,19 @@ export class SignalRService {
   }
 
   private registerNotificationListener(): void {
+    debugger;
     // الاسم ده لازم يكون نفس الاسم اللي بتبعتي بيه من الـ backend
-    this.hubConnection?.on('ReceiveNotification', (notification: any) => {
+    this.hubConnection?.on('ReceiveMessage', (notification: any) => {
       console.log('New notification received:', notification);
 
       const newNotification: NotificationModel = {
         id: notification.id || Date.now().toString(),
         title: notification.title,
-        message: notification.message,
-        timestamp: new Date(notification.timestamp || Date.now()),
+        content: notification.content,
+        // timestamp: new Date(notification.timestamp || Date.now()),
         isRead: false,
         type: notification.type || 'info',
-        userId: notification.userId
+        // userId: notification.userId
       };
 
       this.notificationSubject.next(newNotification);

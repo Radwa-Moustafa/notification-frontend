@@ -27,6 +27,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+    debugger;
     // طلب إذن المتصفح للإشعارات
     this.notificationService.requestNotificationPermission();
 
@@ -51,27 +52,27 @@ export class DashboardComponent implements OnInit, OnDestroy {
       const state = this.signalRService.getConnectionState();
       switch (state) {
         case HubConnectionState.Disconnected: // Disconnected
-          this.connectionStatus = 'غير متصل';
+          this.connectionStatus = 'Disconnected';
           break;
         case HubConnectionState.Connected: // Connected
-          this.connectionStatus = 'متصل';
+          this.connectionStatus = 'Connected';
           break;
         case HubConnectionState.Connecting: // Connecting
-          this.connectionStatus = 'جاري الاتصال...';
+          this.connectionStatus = 'Connecting...';
           break;
         case HubConnectionState.Reconnecting: // Reconnecting
-          this.connectionStatus = 'إعادة الاتصال...';
+          this.connectionStatus = 'Reconnecting...';
           break;
         default:
-          this.connectionStatus = 'غير معروف';
+          this.connectionStatus = 'Unknown';
       }
     }, 1000);
   }
 
   getConnectionStatusColor(): string {
-    return this.connectionStatus === 'متصل'
+    return this.connectionStatus === 'Connected'
       ? 'bg-green-500'
-      : this.connectionStatus === 'غير متصل'
+      : this.connectionStatus === 'Disconnected'
       ? 'bg-red-500'
       : 'bg-yellow-500';
   }

@@ -1,7 +1,7 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:7000/api',
-  signalRHubUrl: 'http://localhost:7000/notificationHub'
+  apiUrl: 'https://localhost:7000/api',
+  signalRHubUrl: 'https://localhost:7000/hub/inapp-notifications'
 };
 
 // src/environments/environment.production.ts
