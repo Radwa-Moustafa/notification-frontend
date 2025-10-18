@@ -2,7 +2,7 @@ export interface NotificationModel {
   id: string;
   title: string;
   content: string;
-  // timestamp: Date;
+  timestamp: Date;
   isRead: boolean;
   type: 'info' | 'warning' | 'error';
   // userId: string;

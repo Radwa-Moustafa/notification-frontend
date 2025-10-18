@@ -74,14 +74,14 @@ export class NotificationDropdownComponent implements OnInit {
     const diffMs = now.getTime() - notifTime.getTime();
     const diffMins = Math.floor(diffMs / 60000);
 
-    if (diffMins < 1) return 'الآن';
-    if (diffMins < 60) return `منذ ${diffMins} دقيقة`;
+    if (diffMins < 1) return 'now';
+    if (diffMins < 60) return `since ${diffMins} minutes`;
 
     const diffHours = Math.floor(diffMins / 60);
-    if (diffHours < 24) return `منذ ${diffHours} ساعة`;
+    if (diffHours < 24) return `since ${diffHours} hours`;
 
     const diffDays = Math.floor(diffHours / 24);
-    return `منذ ${diffDays} يوم`;
+    return `since ${diffDays} days`;
   }
 
   @HostListener('document:click', ['$event'])
