@@ -22,6 +22,9 @@ export class SignalRService {
     debugger;
     this.hubConnection = new signalR.HubConnectionBuilder()
       .withUrl(this.hubUrl, {
+      // Uncomment the line below to pass userId as query parameter
+      // As a workaround for skipping authentication for demo purposes
+      // .withUrl(`${this.hubUrl}?userId=${userId}`, {
         skipNegotiation: true,
         transport: signalR.HttpTransportType.WebSockets
       })
@@ -55,7 +58,7 @@ export class SignalRService {
         id: notification.id || Date.now().toString(),
         title: notification.title,
         content: notification.content,
-        // timestamp: new Date(notification.timestamp || Date.now()),
+        timestamp: new Date(Date.now()),
         isRead: false,
         type: notification.type || 'info',
         // userId: notification.userId
